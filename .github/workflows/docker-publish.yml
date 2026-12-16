@@ -49,6 +49,9 @@ jobs:
         with:
           cosign-release: 'v2.2.4'
 
+      - name: Clear stale Docker Hub credentials
+        run: docker logout
+      
       # Set up BuildKit Docker container builder to be able to build
       # multi-platform images and export cache
       # https://github.com/docker/setup-buildx-action
