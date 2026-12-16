@@ -62,7 +62,16 @@ dbus-uuidgen > /var/lib/dbus/machine-id
 
 echo -e "starting xrdp services...\n"
 if [ ! -f "/etc/xrdp/cert_local.pem" ]; then
-    openssl req -x509 -newkey RSA:2048 -nodes -keyout /etc/xrdp/key_local.pem -out /etc/xrdp/cert_local.pem -days 365 -subj "/CN=XRDP"
+    # openssl req -x509 -newkey RSA:2048 -nodes -keyout /etc/xrdp/key_local.pem -out /etc/xrdp/cert_local.pem -days 365 -subj "/CN=XRDP"
+    openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 \
+        -nodes -days 365 \
+        -keyout /etc/xrdp/key_local.pem \
+        -out /etc/xrdp/cert_local.pem \
+        -subj "/CN=XRDP" \
+        -addext "subjectAltName=DNS:XRDP,DNS:localhost"
+    chown root:xrdp /etc/xrdp/key_local.pem /etc/xrdp/cert_local.pem
+    chmod 640 /etc/xrdp/key_local.pem
+    chmod 644 /etc/xrdp/cert_local.pem
 fi
 
 trap "stop_xrdp_services" SIGKILL SIGTERM SIGHUP SIGINT EXIT
