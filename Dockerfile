@@ -38,7 +38,7 @@ RUN set -eux \
 # Essential software #
 RUN set -eux \
     && apt-get update \
-    && apt-get install -y build-essential jq rsync pkg-config openssl acl aptitude --no-install-recommends \
+    && apt-get install -y build-essential jq rsync pkg-config openssl acl aptitude htop --no-install-recommends \
     && apt-get autoremove --purge -y \
     && apt-get clean \
     && rm -rf /var/cache/* /var/lib/apt/lists/* /var/log/* /var/tmp/* /tmp/*
